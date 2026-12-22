@@ -1,41 +1,29 @@
 import re
-import os
+import sys
 
 from urllib.parse import urlparse
 
-from notion_client import Client
 from notion_client.errors import APIResponseError
 
 from src.job import Job
-
-job_url = input("Enter the job URL: ").strip()
-parsed_url = urlparse(job_url)
-
-if (
-    parsed_url.scheme != "https"
-    or parsed_url.netloc not in {"linkedin.com", "www.linkedin.com"}
-    or not parsed_url.path.startswith("/jobs/")
-):
-    raise ValueError("Invalid LinkedIn job URL")
-
-job = Job(job_url=job_url)
+from src.notion import send_to_notion
 
 
-def parse_job_name(text):
+def parse_job_name(text: list[str]) -> str | None:
     if len(text) > 2 and text[0].startswith("Company logo for,"):
         return text[2].strip()
 
     return None
 
 
-def parse_company(text):
+def parse_company(text: list[str]) -> str | None:
     if len(text) > 1 and text[0].startswith("Company logo for,"):
         return text[1].strip()
 
     return None
 
 
-def parse_job_type(text):
+def parse_job_type(text: list[str]) -> list[str]:
     known_types = {
         "Full-time",
         "Part-time",
@@ -53,9 +41,9 @@ def parse_job_type(text):
     return list(dict.fromkeys(line for line in text if line in known_types))
 
 
-def parse_metadata(text):
+def parse_metadata(text: list[str]) -> tuple[list[str], str | None, str | None]:
     if len(text) <= 3 or not text[0].startswith("Company logo for,"):
-        return None, None, None
+        return [], None, None
 
     parts = [part.strip() for part in text[3].split("·")]
 
@@ -71,7 +59,7 @@ def parse_metadata(text):
     return location, date_posted, applicant_count
 
 
-def parse_salary(text):
+def parse_salary(text: list[str]) -> tuple[float | None, float | None]:
     pattern = re.compile(
         r"\$(\d[\d,]*(?:\.\d+)?)\s*([Kk])?"
         r"(?:\s*/\s*(?:yr|year|hr|hour|month))?"
@@ -97,7 +85,7 @@ def parse_salary(text):
     return None, None
 
 
-def parse_pay_type(text):
+def parse_pay_type(text: list[str]) -> str | None:
     for line in text:
         line = line.lower()
 
@@ -113,7 +101,7 @@ def parse_pay_type(text):
     return None
 
 
-def preprocess_job(text):
+def preprocess_job(text: str) -> list[str]:
     lines = [line.strip() for line in text.splitlines() if line.strip()]
 
     start = None
@@ -132,63 +120,19 @@ def preprocess_job(text):
     return lines[start:end]
 
 
-def send_to_notion(job):
-    notion = Client(auth=os.environ["NOTION_API_TOKEN"])
+def main():
+    job_url = input("Enter the job URL: ").strip()
+    parsed_url = urlparse(job_url)
 
-    properties = {}
+    if (
+        parsed_url.scheme != "https"
+        or parsed_url.netloc not in {"linkedin.com", "www.linkedin.com"}
+        or not parsed_url.path.startswith("/jobs/")
+    ):
+        raise ValueError("Invalid LinkedIn job URL")
 
-    if job.name:
-        properties["Name"] = {"title": [{"text": {"content": job.name}}]}
-    if job.company:
-        properties["Company"] = {"select": {"name": job.company}}
-    if job.job_types:
-        properties["Job Type"] = {
-            "multi_select": [{"name": jt} for jt in job.job_types]
-        }
-    if job.location:
-        properties["Location"] = {
-            "multi_select": [{"name": loc} for loc in job.location]
-        }
-    if job.date_posted:
-        properties["Date Posted"] = {
-            "rich_text": [{"text": {"content": job.date_posted}}]
-        }
-    if job.applicant_count:
-        properties["Applicant Count"] = {
-            "rich_text": [{"text": {"content": job.applicant_count}}]
-        }
-    if job.min_salary is not None:
-        properties["Min. Salary"] = {"number": job.min_salary}
-    if job.max_salary is not None:
-        properties["Max. Salary"] = {"number": job.max_salary}
-    if job.pay_type:
-        properties["Pay Type"] = {"select": {"name": job.pay_type}}
-    if job.ai_rating is not None:
-        properties["Ai Rating"] = {"number": job.ai_rating}
-    if job.job_url:
-        properties["Job URL"] = {"url": job.job_url}
-    if job.source:
-        properties["From"] = {"select": {"name": job.source}}
+    job = Job(job_url=job_url)
 
-    create_args = {
-        "parent": {"database_id": os.environ["NOTION_DATABASE_ID"]},
-        "properties": properties,
-    }
-
-    template_id = os.environ.get("NOTION_TEMPLATE_ID")
-
-    if not template_id:
-        raise ValueError("Template ID is required to create a Notion page.")
-
-    create_args["template"] = {
-        "type": "template_id",
-        "template_id": template_id,
-    }
-
-    return notion.pages.create(**create_args)
-
-
-try:
     with open("job.txt", encoding="utf-8") as file:
         text = file.read()
         text = preprocess_job(text)
@@ -200,20 +144,19 @@ try:
         job.min_salary, job.max_salary = parse_salary(text)
         job.pay_type = parse_pay_type(text)
 
-        # for key, value in job.items():
-        #     if value is None:
-        #         print(f"Warning: {key} is None")
-        #     print(f"{key}: {value}")
-
         page = send_to_notion(job)
-        # print("Created Notion page:", page)
         print("Created Notion page:", page.get("url"))
 
-    # with open("job.json", "w", encoding="utf-8") as file:
-    #     json.dump(job, file, indent=4)
 
-
-except APIResponseError as e:
-    print(f"Notion API error: {e}")
-except FileNotFoundError:
-    print("The file job.txt was not found.")
+if __name__ == "__main__":
+    try:
+        main()
+    except APIResponseError as e:
+        print(f"Notion API error: {e}")
+        sys.exit(1)
+    except FileNotFoundError:
+        print("The file job.txt was not found.")
+        sys.exit(1)
+    except Exception as e:
+        print(f"An error occurred: {e}")
+        sys.exit(1)
