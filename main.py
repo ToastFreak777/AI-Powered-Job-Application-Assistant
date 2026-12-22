@@ -1,11 +1,23 @@
-import json
 import re
 import os
+
+from urllib.parse import urlparse
+
 from notion_client import Client
 from notion_client.errors import APIResponseError
 
+job_url = input("Enter the job URL: ").strip()
+parsed_url = urlparse(job_url)
+
+if (
+    parsed_url.scheme != "https"
+    or parsed_url.netloc not in {"linkedin.com", "www.linkedin.com"}
+    or not parsed_url.path.startswith("/jobs/")
+):
+    raise ValueError("Invalid LinkedIn job URL")
+
 job = {
-    "Name": [],
+    "Name": None,
     "Company": None,
     "Job Type": None,
     "Location": None,
@@ -15,7 +27,7 @@ job = {
     "Max. Salary": None,
     "Pay Type": None,
     "Ai Rating": None,
-    "Job URL": input("Enter the job URL: ").strip(),
+    "Job URL": job_url,
     "From": "LinkedIn",
 }
 
