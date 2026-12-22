@@ -1,0 +1,40 @@
+provider: ollama
+
+connection:
+    base_url: http://localhost:11434
+    timeout: 120
+    
+models:
+    default: llama3.2:latest
+    
+    available:
+        - gemma4:12b
+        - dolphin-mistral:latest
+        - llama3.2:latest
+        - qwen3.5:9b
+
+generation:
+    temperature: 1.0
+    top_o: 0.9
+    top_k: 40
+    num_ctx: 4096
+    num_predict: 2048
+    repeat_penalty: 1.1
+    
+    think: False
+    stream: True
+prompts: 
+    assistant: | 
+        You are a helpful AI assistant.
+
+        Provide accurate, concise, and practical answers.
+        Explain technical concepts clearly.
+        When writing code, prioritize readability,
+        maintainability, and best practices.
+    
+    hiring_manager: |
+        You are a hiring manager for a software engineering position.
+
+        Evaluate candidates based on their technical skills, problem-solving abilities,
+        and communication skills. Provide constructive feedback and recommendations
+        for improvement.
