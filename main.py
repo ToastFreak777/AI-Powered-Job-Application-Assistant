@@ -6,6 +6,8 @@ from urllib.parse import urlparse
 from notion_client import Client
 from notion_client.errors import APIResponseError
 
+from src.job import Job
+
 job_url = input("Enter the job URL: ").strip()
 parsed_url = urlparse(job_url)
 
@@ -16,20 +18,7 @@ if (
 ):
     raise ValueError("Invalid LinkedIn job URL")
 
-job = {
-    "Name": None,
-    "Company": None,
-    "Job Type": None,
-    "Location": None,
-    "Date Posted": None,
-    "Applicant Count": None,
-    "Min. Salary": None,
-    "Max. Salary": None,
-    "Pay Type": None,
-    "Ai Rating": None,
-    "Job URL": job_url,
-    "From": "LinkedIn",
-}
+job = Job(job_url=job_url)
 
 
 def parse_job_name(text):
@@ -73,7 +62,7 @@ def parse_metadata(text):
     location = (
         [part.strip() for part in parts[0].split(",") if part.strip()]
         if len(parts) > 0
-        else None
+        else []
     )
 
     date_posted = parts[1] if len(parts) > 1 else None
@@ -148,38 +137,38 @@ def send_to_notion(job):
 
     properties = {}
 
-    if job["Name"]:
-        properties["Name"] = {"title": [{"text": {"content": job["Name"]}}]}
-    if job["Company"]:
-        properties["Company"] = {"select": {"name": job["Company"]}}
-    if job["Job Type"]:
+    if job.name:
+        properties["Name"] = {"title": [{"text": {"content": job.name}}]}
+    if job.company:
+        properties["Company"] = {"select": {"name": job.company}}
+    if job.job_types:
         properties["Job Type"] = {
-            "multi_select": [{"name": jt} for jt in job["Job Type"]]
+            "multi_select": [{"name": jt} for jt in job.job_types]
         }
-    if job["Location"]:
+    if job.location:
         properties["Location"] = {
-            "multi_select": [{"name": loc} for loc in job["Location"]]
+            "multi_select": [{"name": loc} for loc in job.location]
         }
-    if job["Date Posted"]:
+    if job.date_posted:
         properties["Date Posted"] = {
-            "rich_text": [{"text": {"content": job["Date Posted"]}}]
+            "rich_text": [{"text": {"content": job.date_posted}}]
         }
-    if job["Applicant Count"]:
+    if job.applicant_count:
         properties["Applicant Count"] = {
-            "rich_text": [{"text": {"content": job["Applicant Count"]}}]
+            "rich_text": [{"text": {"content": job.applicant_count}}]
         }
-    if job["Min. Salary"] is not None:
-        properties["Min. Salary"] = {"number": job["Min. Salary"]}
-    if job["Max. Salary"] is not None:
-        properties["Max. Salary"] = {"number": job["Max. Salary"]}
-    if job["Pay Type"]:
-        properties["Pay Type"] = {"select": {"name": job["Pay Type"]}}
-    if job["Ai Rating"] is not None:
-        properties["Ai Rating"] = {"number": job["Ai Rating"]}
-    if job["Job URL"]:
-        properties["Job URL"] = {"url": job["Job URL"]}
-    if job["From"]:
-        properties["From"] = {"select": {"name": job["From"]}}
+    if job.min_salary is not None:
+        properties["Min. Salary"] = {"number": job.min_salary}
+    if job.max_salary is not None:
+        properties["Max. Salary"] = {"number": job.max_salary}
+    if job.pay_type:
+        properties["Pay Type"] = {"select": {"name": job.pay_type}}
+    if job.ai_rating is not None:
+        properties["Ai Rating"] = {"number": job.ai_rating}
+    if job.job_url:
+        properties["Job URL"] = {"url": job.job_url}
+    if job.source:
+        properties["From"] = {"select": {"name": job.source}}
 
     create_args = {
         "parent": {"database_id": os.environ["NOTION_DATABASE_ID"]},
@@ -204,17 +193,12 @@ try:
         text = file.read()
         text = preprocess_job(text)
 
-        job["Name"] = parse_job_name(text)
-        job["Company"] = parse_company(text)
-        job["Job Type"] = parse_job_type(text)
-        job["Location"], job["Date Posted"], job["Applicant Count"] = parse_metadata(
-            text
-        )
-        job["Min. Salary"], job["Max. Salary"] = parse_salary(text)
-        job["Pay Type"] = parse_pay_type(text)
-
-        if job["Job URL"] is None or "linkedin.com/jobs" not in job["Job URL"]:
-            raise ValueError("Job URL is required to create a Notion page.")
+        job.name = parse_job_name(text)
+        job.company = parse_company(text)
+        job.job_types = parse_job_type(text)
+        job.location, job.date_posted, job.applicant_count = parse_metadata(text)
+        job.min_salary, job.max_salary = parse_salary(text)
+        job.pay_type = parse_pay_type(text)
 
         # for key, value in job.items():
         #     if value is None:
