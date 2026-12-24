@@ -1,4 +1,4 @@
-from ollama import Client
+from ollama import Client, ChatResponse
 from src.config import config
 
 
@@ -14,20 +14,27 @@ class LocalLLM:
         self.model = config["models"]["default"]
         self.available_models = config["models"]["available"]
         self.options = config["generation"]
-        self.system_prompt = config["prompts"]["default"]
+        self.system_prompt = config["prompts"]["assistant"]
 
-    def chat(self, prompt: str, model: str = None):
-        selected_model = model or self.model
+    def chat(
+        self,
+        prompt: str,
+        system_prompt: str | None = None,
+        format: str | dict | None = None,
+    ) -> ChatResponse:
+        print(f"Prompt: {len(prompt)} characters")
+        print(f"System prompt: {len(system_prompt)} characters")
+        print(f"Total prompt length: {len(prompt) + len(system_prompt)} characters")
 
-        if selected_model not in self.available_models:
-            raise ValueError(f"Model not configured: {selected_model}")
+        system_prompt = system_prompt or self.system_prompt
 
-        response = self.client.chat(
-            model=selected_model,
+        response: ChatResponse = self.client.chat(
+            model=self.model,
             messages=[
-                {"role": "system", "content": self.system_prompt},
+                {"role": "system", "content": system_prompt},
                 {"role": "user", "content": prompt},
             ],
+            format=format,
             options={
                 key: value
                 for key, value in self.options.items()
@@ -37,7 +44,13 @@ class LocalLLM:
             stream=self.options.get("stream", False),
         )
 
-        if self.options.get("stream", False):
-            return response
+        print("Prompt tokens:", getattr(response, "prompt_eval_count", None))
+        print("Generated tokens:", getattr(response, "eval_count", None))
 
-        return response.message.content
+        return response
+
+    def switch_model(self, model: str):
+        if model not in self.available_models:
+            raise ValueError(f"Model not configured: {model}")
+
+        self.model = model

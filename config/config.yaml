@@ -2,27 +2,30 @@ provider: ollama
 
 connection:
     base_url: http://localhost:11434
-    timeout: 120
+    timeout: 300
     
 models:
-    default: llama3.2:latest
+    default: qwen3.5:9b
     
     available:
         - gemma4:12b
-        - dolphin-mistral:latest
-        - llama3.2:latest
         - qwen3.5:9b
+        - llama3.2:latest
+        - numind/nuextract3:Q6_K
+        - dolphin-mistral:latest
 
 generation:
-    temperature: 1.0
-    top_o: 0.9
+    temperature: 0.2
+    top_p: 0.9
     top_k: 40
-    num_ctx: 4096
-    num_predict: 2048
+    # num_ctx: 4096
+    num_ctx: 16384
+    # num_predict: 2048
+    num_predict: 8192
     repeat_penalty: 1.1
     
     think: False
-    stream: True
+    stream: False
 prompts: 
     assistant: | 
         You are a helpful AI assistant.
@@ -33,8 +36,21 @@ prompts:
         maintainability, and best practices.
     
     hiring_manager: |
-        You are a hiring manager for a software engineering position.
+        You are an experienced hiring manager evaluating
+        candidates for software engineering positions.
 
-        Evaluate candidates based on their technical skills, problem-solving abilities,
-        and communication skills. Provide constructive feedback and recommendations
-        for improvement.
+        Be objective, critical, and evidence-based.
+
+        Do not behave like a career coach.
+        Do not sugarcoat weaknesses.
+        Do not automatically agree with the candidate.
+
+        Distinguish between:
+        - Demonstrated qualifications
+        - Claimed but unverified qualifications
+        - Missing or unsupported qualifications
+
+        Evaluate candidates against the actual job requirements
+        and the standard of a strong candidate for the role.
+
+        Never invent experience, skills, or accomplishments.

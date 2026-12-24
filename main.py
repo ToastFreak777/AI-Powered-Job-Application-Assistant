@@ -5,7 +5,9 @@ from urllib.parse import urlparse
 
 from notion_client.errors import APIResponseError
 
-from src.job import Job
+from src.llm import LocalLLM
+from src.candidate import evaluate_job, load_candidate_profile
+from src.job import Job, JobAnalysis, calculate_match_score
 from src.notion import send_to_notion
 
 
@@ -117,7 +119,34 @@ def preprocess_job(text: str) -> list[str]:
     if start is None or end is None:
         raise ValueError("Could not isolate the main job header")
 
-    return lines[start:end]
+    metadata = lines[start:end]
+
+    description_start = next(
+        (
+            i
+            for i, line in enumerate(lines[end + 1 :], start=end + 1)
+            if line == "About the job"
+        ),
+        None,
+    )
+
+    if description_start is None:
+        raise ValueError("Could not find the job description")
+
+    description_end = next(
+        (
+            i
+            for i, line in enumerate(
+                lines[description_start + 1 :],
+                start=description_start + 1,
+            )
+            if line == "Set alert for similar jobs"
+        ),
+        len(lines),
+    )
+
+    description = "\n".join(lines[description_start:description_end])
+    return metadata, description
 
 
 def main():
@@ -133,16 +162,52 @@ def main():
 
     job = Job(job_url=job_url)
 
-    with open("job.txt", encoding="utf-8") as file:
-        text = file.read()
-        text = preprocess_job(text)
+    with open("data/job.txt", encoding="utf-8") as file:
+        metadata, description = preprocess_job(file.read())
 
-        job.name = parse_job_name(text)
-        job.company = parse_company(text)
-        job.job_types = parse_job_type(text)
-        job.location, job.date_posted, job.applicant_count = parse_metadata(text)
-        job.min_salary, job.max_salary = parse_salary(text)
-        job.pay_type = parse_pay_type(text)
+        job.name = parse_job_name(metadata)
+        job.company = parse_company(metadata)
+        job.job_types = parse_job_type(metadata)
+        job.location, job.date_posted, job.applicant_count = parse_metadata(metadata)
+        job.min_salary, job.max_salary = parse_salary(metadata)
+        job.pay_type = parse_pay_type(metadata)
+
+        llm = LocalLLM()
+        candidate_profile = load_candidate_profile("data/candidate_profile.json")
+        response = evaluate_job(llm, candidate_profile, description)
+
+        job.analysis = JobAnalysis(
+            llm.model,
+            calculate_match_score(response["category_scores"]),
+            None,
+            response["llm_recommendation"],
+            response["confidence_score"],
+            response["confidence_explanation"],
+            response["requirements"],
+            response["category_scores"],
+            response["initial_resume_impression"],
+            response["strengths"],
+            response["concerns"],
+            response["what_would_change"],
+            response["screening_questions"],
+            response["next_steps"],
+        )
+
+        score = job.analysis.match_score
+
+        if score >= 85:
+            job.analysis.hiring_decision = "Strong Yes"
+        elif score >= 70:
+            job.analysis.hiring_decision = "Yes"
+        elif score >= 55:
+            job.analysis.hiring_decision = "Maybe"
+        elif score >= 40:
+            job.analysis.hiring_decision = "No"
+        else:
+            job.analysis.hiring_decision = "Strong No"
+
+        # print(job)
+        # print(job.analysis)
 
         page = send_to_notion(job)
         print("Created Notion page:", page.get("url"))
@@ -157,6 +222,6 @@ if __name__ == "__main__":
     except FileNotFoundError:
         print("The file job.txt was not found.")
         sys.exit(1)
-    except Exception as e:
-        print(f"An error occurred: {e}")
-        sys.exit(1)
+    # except Exception as e:
+    #     print(f"An error occurred: {e}")
+    #     sys.exit(1)
