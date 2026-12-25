@@ -149,6 +149,42 @@ def preprocess_job(text: str) -> list[str]:
     return metadata, description
 
 
+def get_ai_analysis(job: Job, description: str) -> JobAnalysis:
+    llm = LocalLLM()
+    candidate_profile = load_candidate_profile("data/candidate_profile.json")
+    response = evaluate_job(llm, candidate_profile, description)
+
+    job.analysis = JobAnalysis(
+        llm.model,
+        calculate_match_score(response["category_scores"]),
+        None,
+        response["llm_recommendation"],
+        response["confidence_score"],
+        response["confidence_explanation"],
+        response["requirements"],
+        response["category_scores"],
+        response["initial_resume_impression"],
+        response["strengths"],
+        response["concerns"],
+        response["what_would_change"],
+        response["screening_questions"],
+        response["next_steps"],
+    )
+
+    score = job.analysis.match_score
+
+    if score >= 85:
+        job.analysis.hiring_decision = "Strong Yes"
+    elif score >= 70:
+        job.analysis.hiring_decision = "Yes"
+    elif score >= 55:
+        job.analysis.hiring_decision = "Maybe"
+    elif score >= 40:
+        job.analysis.hiring_decision = "No"
+    else:
+        job.analysis.hiring_decision = "Strong No"
+
+
 def main():
     job_url = input("Enter the job URL: ").strip()
     parsed_url = urlparse(job_url)
@@ -172,42 +208,11 @@ def main():
         job.min_salary, job.max_salary = parse_salary(metadata)
         job.pay_type = parse_pay_type(metadata)
 
-        llm = LocalLLM()
-        candidate_profile = load_candidate_profile("data/candidate_profile.json")
-        response = evaluate_job(llm, candidate_profile, description)
+        if "--ai" in sys.argv:
+            get_ai_analysis(job, description)
 
-        job.analysis = JobAnalysis(
-            llm.model,
-            calculate_match_score(response["category_scores"]),
-            None,
-            response["llm_recommendation"],
-            response["confidence_score"],
-            response["confidence_explanation"],
-            response["requirements"],
-            response["category_scores"],
-            response["initial_resume_impression"],
-            response["strengths"],
-            response["concerns"],
-            response["what_would_change"],
-            response["screening_questions"],
-            response["next_steps"],
-        )
-
-        score = job.analysis.match_score
-
-        if score >= 85:
-            job.analysis.hiring_decision = "Strong Yes"
-        elif score >= 70:
-            job.analysis.hiring_decision = "Yes"
-        elif score >= 55:
-            job.analysis.hiring_decision = "Maybe"
-        elif score >= 40:
-            job.analysis.hiring_decision = "No"
-        else:
-            job.analysis.hiring_decision = "Strong No"
-
-        # print(job)
-        # print(job.analysis)
+            # print(job)
+            # print(job.analysis)
 
         page = send_to_notion(job)
         print("Created Notion page:", page.get("url"))

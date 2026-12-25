@@ -15,8 +15,6 @@ def send_to_notion(job: Job) -> dict:
     if not template_id:
         raise ValueError("Template ID is required to create a Notion page.")
 
-    print(f"Creating Notion page with properties: {properties}")
-
     # Create Notion Page first because you can't use a template & have page content at the same time (Notion API limitation)
     page = notion.pages.create(
         parent={"database_id": os.environ["NOTION_DATABASE_ID"]},
