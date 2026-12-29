@@ -413,7 +413,3 @@ def evaluate_job(llm: LocalLLM, candidate_profile: dict, job_description: str) -
     if response.done_reason == "length":
         raise RuntimeError("Output hit num_predict budget before finishing")
     return json.loads(response.message.content)
-
-
-def extract_job_info(job_description: str, fields: list[str]) -> dict:
-    pass

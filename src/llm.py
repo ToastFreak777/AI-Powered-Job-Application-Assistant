@@ -22,11 +22,11 @@ class LocalLLM:
         system_prompt: str | None = None,
         format: str | dict | None = None,
     ) -> ChatResponse:
+        system_prompt = system_prompt or self.system_prompt
+
         print(f"Prompt: {len(prompt)} characters")
         print(f"System prompt: {len(system_prompt)} characters")
         print(f"Total prompt length: {len(prompt) + len(system_prompt)} characters")
-
-        system_prompt = system_prompt or self.system_prompt
 
         response: ChatResponse = self.client.chat(
             model=self.model,
