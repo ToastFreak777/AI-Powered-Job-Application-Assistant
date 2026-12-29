@@ -1,9 +1,4 @@
-data/
-candidate_profile.json
-resume.pdf
-sample.txt
-run_job.ps1
-README.MD
+data/*
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
