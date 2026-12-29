@@ -2,6 +2,7 @@ import re
 import sys
 
 from urllib.parse import urlparse
+from dotenv import load_dotenv
 
 from notion_client.errors import APIResponseError
 
@@ -220,6 +221,7 @@ def main():
 
 if __name__ == "__main__":
     try:
+        load_dotenv()
         main()
     except APIResponseError as e:
         print(f"Notion API error: {e}")
