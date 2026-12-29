@@ -298,11 +298,6 @@ def validate_candidate_profile(profile: dict) -> None:
     if not education:
         raise ValueError("Missing education.")
 
-    # (improvement) check if GPA is a number and within range 0.0 to 4.0
-    if education[0].get("gpa") != "3.8":
-        # raise ValueError("Incorrect GPA extracted.")
-        print("Warning: GPA does not match expected value.")
-
     for project in profile["projects"]:
         if not project.get("title"):
             raise ValueError("Project is missing a title.")
