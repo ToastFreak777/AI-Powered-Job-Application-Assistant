@@ -1,0 +1,113 @@
+{
+  "professional_summary": "Computer Science graduate with experience developing full-stack web applications using Python, Django, React, Node.js, and Next.js. Skilled in REST API development, database design, authentication, real-time communication, and responsive UI development. Experienced in building inventory management systems, collaborative applications, and data-driven dashboards. Seeking entry-level full-stack or backend engineering opportunities.",
+  "technical_skills": {
+    "languages": ["Python", "JavaScript", "TypeScript", "SQL"],
+    "frontend": ["React", "Next.js", "HTML", "CSS", "Tailwind CSS"],
+    "backend": [
+      "Django",
+      "Django REST Framework",
+      "Node.js",
+      "Express",
+      "REST APIs",
+      "WebSockets",
+      "Socket.IO",
+      "JWT Authentication"
+    ],
+    "databases": ["PostgreSQL", "MongoDB", "Supabase", "Django ORM"],
+    "testing_tools": ["Pytest", "Jest", "React Testing Library"],
+    "developer_tools": [
+      "Docker",
+      "Git",
+      "GitHub",
+      "GitHub Actions",
+      "CI/CD",
+      "Vercel",
+      "Linux",
+      "Postman"
+    ]
+  },
+  "experience": [
+    {
+      "company": "Technology Company",
+      "position": "Jr Software Engineer",
+      "dates": "June 2026 - Present",
+      "responsibilities": [
+        "Developed and maintained full-stack application features using Python, JavaScript, and modern web development frameworks.",
+        "Designed and integrated REST API endpoints with relational databases to support application functionality.",
+        "Collaborated with development teams using Git and GitHub to review code, troubleshoot issues, and deliver software improvements."
+      ]
+    },
+    {
+      "company": "Technology Company",
+      "position": "Software Engineering Intern",
+      "dates": "November 2025 - March 2026",
+      "responsibilities": [
+        "Developed and maintained backend services and REST APIs using Python and JavaScript.",
+        "Implemented database queries, API integrations, and bug fixes to improve application reliability.",
+        "Collaborated with developers using Git and GitHub to review code and manage feature development."
+      ]
+    },
+    {
+      "company": "Software Development Company",
+      "position": "Junior Software Developer",
+      "dates": "January 2025 - May 2025",
+      "responsibilities": [
+        "Built and maintained responsive frontend components using React, JavaScript, and CSS.",
+        "Integrated frontend interfaces with backend REST APIs and relational databases.",
+        "Performed debugging, testing, and documentation to support application development."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Inventory Management System",
+      "date": "August 2026",
+      "description": "Developed a full-stack inventory management application for tracking products, stock levels, supplier records, and purchase orders through a responsive web interface.",
+      "technical_contributions": [
+        "Designed REST API endpoints using Django REST Framework to manage inventory records, supplier information, and stock transactions.",
+        "Implemented automated low-stock notifications, inventory adjustment tracking, and searchable product catalogs with filtering and pagination.",
+        "Integrated PostgreSQL with Django ORM and implemented role-based permissions to restrict inventory operations based on user access levels."
+      ],
+      "technologies": [
+        "Python",
+        "Django",
+        "Django REST Framework",
+        "PostgreSQL",
+        "React"
+      ],
+      "testing_tools": ["Pytest"]
+    },
+    {
+      "title": "Real-Time Collaboration Platform",
+      "date": "February 2026",
+      "description": "Built a collaborative workspace application that allows users to create shared projects, manage tasks, communicate through real-time messaging, and track team activity.",
+      "technical_contributions": [
+        "Implemented real-time messaging and task updates using Node.js, Express, and Socket.IO to synchronize changes across connected users.",
+        "Developed JWT-based authentication, workspace membership management, and role-based authorization for shared projects.",
+        "Designed MongoDB schemas for users, workspaces, messages, and tasks, with indexed queries to support efficient retrieval of workspace activity."
+      ],
+      "technologies": ["React", "Node.js", "Express", "MongoDB", "Socket.IO"],
+      "testing_tools": ["Jest"]
+    },
+    {
+      "title": "Personal Finance Dashboard",
+      "date": "September 2025",
+      "description": "Created a personal finance dashboard for recording transactions, organizing expenses, monitoring monthly budgets, and visualizing spending patterns through interactive charts.",
+      "technical_contributions": [
+        "Built typed API routes using Next.js and TypeScript to handle transaction management, category organization, and monthly budget calculations.",
+        "Implemented interactive spending visualizations, date-based transaction filtering, and monthly expense summaries.",
+        "Integrated Supabase authentication and PostgreSQL storage with user-scoped data access to keep financial records separated between accounts."
+      ],
+      "technologies": ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
+      "testing_tools": ["Jest", "React Testing Library"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "University",
+      "degree": "Bachelor of Science in Computer Science",
+      "dates": "May 2025"
+    }
+  ],
+  "certifications_and_awards": []
+}
