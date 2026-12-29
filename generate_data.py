@@ -8,37 +8,36 @@ from src.candidate import (
     validate_candidate_profile,
 )
 
+# def talk_to_LLM():
+#     llm = LocalLLM()
 
-def talk_to_LLM():
-    llm = LocalLLM()
+#     print(f"Using model: {llm.model}")
+#     print("Type 'exit' to quit.\n")
 
-    print(f"Using model: {llm.model}")
-    print("Type 'exit' to quit.\n")
+#     while True:
+#         prompt = input("You: ")
 
-    while True:
-        prompt = input("You: ")
+#         if prompt.lower() in ("exit", "quit"):
+#             break
 
-        if prompt.lower() in ("exit", "quit"):
-            break
+#         try:
+#             response = llm.chat(prompt)
 
-        try:
-            response = llm.chat(prompt)
+#             if llm.options.get("stream", False):
+#                 print("AI: ", end="", flush=True)
 
-            if llm.options.get("stream", False):
-                print("AI: ", end="", flush=True)
+#                 for chunk in response:
+#                     content = chunk.message.content
 
-                for chunk in response:
-                    content = chunk.message.content
+#                     if content:
+#                         print(content, end="", flush=True)
 
-                    if content:
-                        print(content, end="", flush=True)
+#                 print()
+#             else:
+#                 print(f"\nAI: {response}\n")
 
-                print()
-            else:
-                print(f"\nAI: {response}\n")
-
-        except Exception as error:
-            print(f"Error: {error}")
+#         except Exception as error:
+#             print(f"Error: {error}")
 
 
 if __name__ == "__main__":

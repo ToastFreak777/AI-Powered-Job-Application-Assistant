@@ -1,4 +1,6 @@
 data/
+candidate_profile.json
+resume.pdf
 sample.txt
 run_job.ps1
 README.MD
