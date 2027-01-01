@@ -1,4 +1,5 @@
-from ollama import Client, ChatResponse
+from ollama import ChatResponse, Client
+
 from src.config import config
 
 

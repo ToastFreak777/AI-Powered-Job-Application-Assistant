@@ -1,11 +1,10 @@
 import json
-
-from pathlib import Path
 from datetime import date
-
-from src.llm import LocalLLM
+from pathlib import Path
 
 import pymupdf
+
+from src.llm import LocalLLM
 
 CANDIDATE_PROFILE_SCHEMA = {
     "type": "object",
@@ -380,9 +379,9 @@ def evaluate_job(llm: LocalLLM, candidate_profile: dict, job_description: str) -
         format=JOB_ANALYSIS_SCHEMA,
     )
 
-    msg = response.message
-    thinking = getattr(msg, "thinking", "") or ""
-    content = msg.content or ""
+    # msg = response.message
+    # thinking = getattr(msg, "thinking", "") or ""
+    # content = msg.content or ""
 
     # Consider saving responses to a file for debugging or analysis
     # e.g think.txt, content.txt

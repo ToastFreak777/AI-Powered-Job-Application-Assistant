@@ -1,15 +1,15 @@
-import pytest
-
 from pathlib import Path
 
+import pytest
+
 from main import (
-    preprocess_job,
-    parse_job_name,
     parse_company,
+    parse_job_name,
     parse_job_type,
     parse_metadata,
-    parse_salary,
     parse_pay_type,
+    parse_salary,
+    preprocess_job,
 )
 
 

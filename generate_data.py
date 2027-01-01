@@ -1,12 +1,12 @@
 import json
 
-from src.llm import LocalLLM
-
 from src.candidate import (
     extract_resume_text,
     generate_candidate_profile,
     validate_candidate_profile,
 )
+
+# from src.llm import LocalLLM
 
 # def talk_to_LLM():
 #     llm = LocalLLM()

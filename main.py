@@ -1,14 +1,13 @@
 import re
 import sys
-
 from urllib.parse import urlparse
-from dotenv import load_dotenv
 
+from dotenv import load_dotenv
 from notion_client.errors import APIResponseError
 
-from src.llm import LocalLLM
 from src.candidate import evaluate_job, load_candidate_profile
 from src.job import Job, JobAnalysis, calculate_match_score
+from src.llm import LocalLLM
 from src.notion import send_to_notion
 
 
