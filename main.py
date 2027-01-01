@@ -118,7 +118,7 @@ def preprocess_job(text: str) -> list[str]:
             break
 
     if start is None or end is None:
-        raise ValueError("Could not isolate the main job header")
+        raise ValueError("Could not find the job header")
 
     metadata = lines[start:end]
 
