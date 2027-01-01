@@ -108,8 +108,17 @@ def test_parse_salary_empty():
     assert max_salary is None
 
 
-def test_pay_type(metadata):
-    assert parse_pay_type(metadata) == "Salary"
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        (["$25/hr - $35/hr"], "Hourly"),
+        (["$5,000/month - $7,000/month"], "Monthly"),
+        (["$65K/year - $70K/year"], "Salary"),
+        ([], None),
+    ],
+)
+def test_parse_pay_type(text, expected):
+    assert parse_pay_type(text) == expected
 
 
 def test_pay_type_empty():
