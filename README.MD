@@ -177,7 +177,9 @@ project/
    ```env
    NOTION_API_TOKEN=your_notion_api_token
    NOTION_DATABASE_ID=your_notion_database_id
-   NOTION_TEMPLATE_ID=your_notion_template_id
+
+   # Optional: uncomment and set a valid template ID to use a Notion template
+   # NOTION_TEMPLATE_ID=your_notion_template_id
    ```
 
 6. Configure application settings.
@@ -259,25 +261,6 @@ OR
 
 ```bash
 python main.py --ai
-```
-
-The current program uses a notion template so to get it to work
-you have to comment it out or create a template in notion.
-
-In the notion.py file comment out these lines
-
-```python
-    # template_id = os.environ.get("NOTION_TEMPLATE_ID")
-
-   #  if not template_id:
-   #      raise ValueError("Template ID is required to create a Notion page.")
-
-    # Create Notion Page first because you can't use a template & have page content at the same time (Notion API limitation)
-    page = notion.pages.create(
-        parent={"database_id": os.environ["NOTION_DATABASE_ID"]},
-        properties=properties,
-      #   template={"type": "template_id", "template_id": template_id},
-    )
 ```
 
 ## Example Run
