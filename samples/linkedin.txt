@@ -6,9 +6,9 @@ Home
 Network
 Jobs
 
-1
+2
 Messaging
-3
+25
 Notifications
 
 More
@@ -23,12 +23,14 @@ Company logo for, Example Financial Group.
 Example Financial Group
 
 
-Associate, Full-Stack Developer 
+Associate, Full-Stack Developer
 
 Sample City, XX · 1 hour ago · Over 20 people clicked apply
 
 Promoted by hirer · Responses managed off LinkedIn
 
+$65K/yr - $70K/yr
+On-site
 Full-time
 Take the next step in your job search
 Get AI-powered advice on this job and more exclusive features with Premium. Activate Premium for $0
@@ -38,15 +40,32 @@ Practice an interview
 Application status
 Application submitted
 
-1 hour ago
-
-Go to company site 
+now
 
 People you can reach out to
 
-School alumni from Example University
+Alex Sample
 
-Show all
+• 3rd
+
+AI Solutions | Enterprise AI | Python • Cloud | AI Governance & Security
+
+School alum from Example University
+
+
+Connect
+Meet the hiring team
+
+
+Jordan Example
+
+• 3rd+
+
+Senior Talent Acquisition Specialist at Example Consulting Inc.
+
+Job poster
+
+Message
 About the job
 Job Description
 
@@ -122,7 +141,7 @@ Base salary offered may vary depending on multiple individualized factors, inclu
 
 If hired, the employee will be in an “at will” position and the Company reserves the right to modify base salary (as well as any other discretionary payments or compensation programs) at any time, including for reasons related to individual performance, Company or individual department/team performance, and market factors.… more
 Set alert for similar jobs
-Full Stack Engineer, Sample City, Sample State, United States
+Software Engineer, Sample City Metropolitan Area
 
 Off
 
@@ -184,25 +203,22 @@ Promoted
 
  · 
 
-Posted 1 week ago1 week ago
+Posted 2 weeks ago
 
 
-Associate Software Engineer 
+Software Engineer
 
-Example State University
+Example DevTools Co.
 
-Sample Region (On-site)
+Sample City, XX (Remote)
 
-2 benefits
-
-
-1 school alumni works here
+Vision, 401(k)
 
 Promoted
 
  · 
 
-Posted 1 day ago1 day ago
+Posted 1 week ago
 
 
 Software Engineer I, Fullstack 
@@ -212,13 +228,13 @@ Example Health Tech
 Sample City, XX
 
 
-2 company alumni work here
+5 company alumni work here
 
 Promoted
 
  · 
 
-Posted 4 days ago4 days ago
+Posted 3 days ago
 
 
 Full-Stack Software Engineer (Junior) 
@@ -234,16 +250,16 @@ $60K/yr - $90K/yr
 Medical, Vision, Dental
 
 
-1 company alumni work here
+3 school alumni work here
 
 Promoted
 
  · 
 
-Posted 1 week ago1 week ago
+Posted 1 week ago
 
 
-Associate Software Engineer 
+Software Engineer I
 
 Example Health Services
 
@@ -256,7 +272,7 @@ Promoted
 
  · 
 
-Posted 4 days ago4 days ago
+Posted 1 week ago
 
 
 Full-Stack Software Engineer (Level I / Level II)
@@ -267,14 +283,13 @@ Sample City, XX
 
 $80K/yr - $140K/yr
 
-
-6 company alumni work here
+7 company alumni work here
 
 Promoted
 
  · 
 
-Posted 2 weeks ago2 weeks ago
+Posted 2 weeks ago
 
 
 Associate Full Stack Developer
@@ -290,7 +305,7 @@ Promoted
 
  · 
 
-Posted 1 day ago1 day ago
+Posted 1 day ago
 
  · 
 
@@ -306,7 +321,7 @@ Sample City Metropolitan Area (Hybrid)
 Medical, Dental, 401(k), +2 benefits
 
 
-2 company alumni work here
+14 company alumni work here
 
 Promoted
 
@@ -334,7 +349,7 @@ Promoted
 
  · 
 
-Posted 2 weeks ago2 weeks ago
+Posted 2 weeks ago
 
 
 Junior Full Stack Software Engineer
@@ -349,7 +364,7 @@ Promoted
 
  · 
 
-Posted 1 week ago1 week ago
+Posted 7 hours ago
 
  · 
 
