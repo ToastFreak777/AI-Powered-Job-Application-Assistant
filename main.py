@@ -1,3 +1,4 @@
+import logging
 import re
 import sys
 from urllib.parse import urlparse
@@ -8,7 +9,10 @@ from notion_client.errors import APIResponseError
 from src.candidate import evaluate_job, load_candidate_profile
 from src.job import Job, JobAnalysis, calculate_match_score
 from src.llm import LocalLLM
+from src.logger import configure_logging
 from src.notion import send_to_notion
+
+logger = logging.getLogger(__name__)
 
 
 def parse_job_name(text: list[str]) -> str | None:
@@ -209,25 +213,28 @@ def main():
         job.pay_type = parse_pay_type(metadata)
 
         if "--ai" in sys.argv:
+            logger.info("Performing AI analysis...")
             get_ai_analysis(job, description)
 
             # print(job)
             # print(job.analysis)
 
         page = send_to_notion(job)
-        print("Created Notion page:", page.get("url"))
+        logger.info(f"Created Notion page: {page.get('url')}")
 
 
 if __name__ == "__main__":
     try:
         load_dotenv()
+        configure_logging()
         main()
     except APIResponseError as e:
-        print(f"Notion API error: {e}")
+        logger.error(f"Notion API error: {e}")
         sys.exit(1)
     except FileNotFoundError:
-        print("The file job.txt was not found.")
+        logger.error("The file not found.")
         sys.exit(1)
-    # except Exception as e:
-    #     print(f"An error occurred: {e}")
-    #     sys.exit(1)
+    except Exception:
+        # print(f"An error occurred: {e}")
+        logger.exception("Unexpected error while running application")
+        sys.exit(1)

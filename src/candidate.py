@@ -1,10 +1,13 @@
 import json
+import logging
 from datetime import date
 from pathlib import Path
 
 import pymupdf
 
 from src.llm import LocalLLM
+
+logger = logging.getLogger(__name__)
 
 CANDIDATE_PROFILE_SCHEMA = {
     "type": "object",
@@ -379,31 +382,35 @@ def evaluate_job(llm: LocalLLM, candidate_profile: dict, job_description: str) -
         format=JOB_ANALYSIS_SCHEMA,
     )
 
-    # msg = response.message
-    # thinking = getattr(msg, "thinking", "") or ""
-    # content = msg.content or ""
+    msg = response.message
+    thinking = getattr(msg, "thinking", "") or ""
+    content = msg.content or ""
 
-    # Consider saving responses to a file for debugging or analysis
+    # Maybe save responses to a file for debugging or analysis
     # e.g think.txt, content.txt
 
-    # print("\n========== GENERATION DIAGNOSTICS ==========")
-    # print("Done reason:", response.done_reason)
-    # print("Thinking length:", len(thinking))
-    # print("Content length:", len(content))
-    # print("Thinking preview:", repr(thinking))
-    # print("Content preview:", repr(content))
-    # print("Thinking preview:", repr(thinking[:500]))
-    # print("Content preview:", repr(content[:500]))
+    logger.debug("\n========== GENERATION DIAGNOSTICS ==========")
+    logger.debug(f"Thinking length: {len(thinking)}")
+    logger.debug(f"Content length: {len(content)}")
+    # logger.debug("Thinking preview:", repr(thinking))
+    # logger.debug("Content preview:", repr(content))
+    # logger.debug(f"Thinking preview: {repr(thinking[:200])}")
+    # logger.debug(f"Content preview: {repr(content[:200])}")
 
-    # print("\n========== MODEL DIAGNOSTICS ==========")
-    # print(f"Model: {llm.model}")
-    # print(f"Done: {response.done}")
-    # print(f"Done reason: {response.done_reason}")
-    # print(f"Output length: {len(response.message.content)} characters")
-    # print("========== RAW MODEL OUTPUT ==========")
-    # print(response.message.content)
-    # print("========== END RAW OUTPUT ==========\n")
+    logger.debug("\n========== MODEL DIAGNOSTICS ==========")
+    logger.debug(f"Model: {llm.model}")
+    logger.debug(f"Done: {response.done}")
+    logger.debug(f"Done reason: {response.done_reason}")
+    logger.debug(f"Output length: {len(content)} characters")
+    # logger.debug("========== RAW MODEL OUTPUT ==========")
+    # logger.debug(content)
+    # logger.debug("========== END RAW OUTPUT ==========\n")
 
     if response.done_reason == "length":
         raise RuntimeError("Output hit num_predict budget before finishing")
-    return json.loads(response.message.content)
+    if not content.strip():
+        raise RuntimeError(
+            f"Model returned no content (thinking: {len(thinking)} chars)"
+        )
+
+    return json.loads(content)

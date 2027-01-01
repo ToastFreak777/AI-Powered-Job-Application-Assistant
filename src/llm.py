@@ -1,6 +1,10 @@
+import logging
+
 from ollama import ChatResponse, Client
 
 from src.config import config
+
+logger = logging.getLogger(__name__)
 
 
 class LocalLLM:
@@ -25,9 +29,11 @@ class LocalLLM:
     ) -> ChatResponse:
         system_prompt = system_prompt or self.system_prompt
 
-        print(f"Prompt: {len(prompt)} characters")
-        print(f"System prompt: {len(system_prompt)} characters")
-        print(f"Total prompt length: {len(prompt) + len(system_prompt)} characters")
+        logger.info(f"Prompt: {len(prompt)} characters")
+        logger.info(f"System prompt: {len(system_prompt)} characters")
+        logger.info(
+            f"Total prompt length: {len(prompt) + len(system_prompt)} characters"
+        )
 
         response: ChatResponse = self.client.chat(
             model=self.model,
@@ -45,8 +51,8 @@ class LocalLLM:
             stream=self.options.get("stream", False),
         )
 
-        print("Prompt tokens:", getattr(response, "prompt_eval_count", None))
-        print("Generated tokens:", getattr(response, "eval_count", None))
+        logger.info(f"Prompt tokens: {getattr(response, 'prompt_eval_count', None)}")
+        logger.info(f"Generated tokens: {getattr(response, 'eval_count', None)}")
 
         return response
 

@@ -117,6 +117,8 @@ project/
 │   ├── job.py
 │   ├── llm.py
 │   └── notion.py
+├── tests/
+│   └── test_main.py
 ├── .env
 ├── .env.example
 ├── .gitignore
@@ -331,12 +333,12 @@ Never commit API tokens, credentials, or personal resume information.
 
 - [ ] Retry or fallbacks if ai evaluation fails
 - [x] CLI args to skip ai evaluation
-- [ ] scrapper for parsing pages
-- [ ] Error handling (beyond just exit program)
+- [ ] Parse page source instead of page
+- [ ] Error handling
 - [ ] If field is missing ask ai if its in the description e.g. salary
 - [ ] Logging
 - [ ] validation
-- [ ] tests
+- [x] tests
 
 ## Acknowledgments
 
