@@ -1,10 +1,12 @@
 import logging
 import re
 import sys
+from json import JSONDecodeError
 from urllib.parse import urlparse
 
 from dotenv import load_dotenv
 from notion_client.errors import APIResponseError
+from ollama import RequestError, ResponseError
 
 from src.candidate import evaluate_job, load_candidate_profile
 from src.job import Job, JobAnalysis, calculate_match_score
@@ -231,10 +233,21 @@ if __name__ == "__main__":
     except APIResponseError as e:
         logger.error(f"Notion API error: {e}")
         sys.exit(1)
-    except FileNotFoundError:
-        logger.error("The file not found.")
+    except FileNotFoundError as e:
+        logger.error(
+            "Required file not found: %s",
+            e.filename or e,
+        )
+        sys.exit(1)
+    except JSONDecodeError as e:
+        logger.error("Invalid JSON in candidate profile or model response: %s", e)
+        sys.exit(1)
+    except (RequestError, ResponseError, ConnectionError) as e:
+        logger.error("Ollama request failed: %s", e)
+        sys.exit(1)
+    except ValueError as e:
+        logger.error("%s", e)
         sys.exit(1)
     except Exception:
-        # print(f"An error occurred: {e}")
         logger.exception("Unexpected error while running application")
         sys.exit(1)
