@@ -107,6 +107,7 @@ project/
 │   ├── resume.pdf
 │   ├── resume.txt
 │   └── job.txt
+├── logs/
 ├── samples/
 │   ├── profile.json
 │   ├── notion.png
@@ -334,9 +335,9 @@ Never commit API tokens, credentials, or personal resume information.
 - [ ] Retry or fallbacks if ai evaluation fails
 - [x] CLI args to skip ai evaluation
 - [ ] Parse page source instead of page
-- [ ] Error handling
+- [x] Error handling
 - [ ] If field is missing ask ai if its in the description e.g. salary
-- [ ] Logging
+- [x] Logging
 - [ ] validation
 - [x] tests
 
